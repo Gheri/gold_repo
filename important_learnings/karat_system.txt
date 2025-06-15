@@ -50,6 +50,7 @@ multicomumn vs single col index, )
 
 11. https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/description/
 
+
 12. https://github.com/snehasishroy/leetcode-companywise-interview-questions/blob/master/karat.csv
 
 13. Technical Question 1
