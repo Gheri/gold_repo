@@ -1,0 +1,41 @@
+1. Design elevator --> Low level
+2. Design Code profiler --> Low level
+
+
+
+
+
+1. Two Pointers
+2. Fast and Slow
+3. Use Sort and then store in Set to find uniqueu triplets or quadruplets
+4. Use proper data structure like stakcs, queue , heap etc...
+5. for a true "ordered" (sorted) map: Insert: O(log n) Search: O(log n).If your language/library provides a sorted map, this is the default expectation.
+6. fast and slow pointers for cycle detection or use map
+7. If we have to traverse forward in circular array then % can help but if we need to travere backwards then +n would help.
+8. In LinkedList Cycle, slow pointers moves a and fast pointer moves 2a 
+   but to find the first collision slow has to rest to head and again find the collsion and
+   where they collide first if we see the steps slow took is actually the loop size
+9. Set can help us find the elements in O(1)
+10. subsequence is contagious elements in array may be some elements in the middle also.
+11. HashSet or HashMap to find if same string was repeated or not.
+12. Clarify the subsequenece and substring requirements
+13. You can leverage hash[256] or hash[10] for alphabets or digitts etc....
+14. While doing the brute force please consider if we need to go from 0 to n or i to N in nested loops
+15. fast->fast->next check to stop the slow pointer before middle etc...
+16. to identify the overlap, Math.max(a1, b1) <= Math.min(a2, b2)
+17. Please consider the overlapping meetings, starting day etc..... otherwise we generally start from intervals but mention starting day etc..
+18. try to see if 2 heaps would optimize further here.
+19. So you can do push pop and balance between two heaps or do condiional push also
+20. TreeSet and TreeMap
+21. Try to think ffor two heaps
+22. For k Smallest in unsotred array, use max Heap for efficient
+23. try to think about all scenarios for example for finding the k pairs with smallest sum in sorted arrays. we need to consider all apirs
+24. kth Smallest element using Quick Select but I guess that too hard for now
+25. So if want to convert 2d to 1d or vice versa just consider division and mod by col_count
+26. Binary Search on range values for finding kth Smalest element in sorted matrix.
+27. Re arrange the string so that no two adajacenet are same. Trick is first try to use evens and then odds.
+28. If the problem is to do in place merge sorted array then think about going from backwards
+29. Finding the majority element can be done by Moorev Voting alogrithm if we know element is ther more than N/2 times
+30. When rotating please consider what if k is more than length of array so we need k % N
+31. Whenever we need to try all ways its recursion and dp problem. first try to expres into index, write base cases, try all possible ways, max/min
+32. prefix sum array

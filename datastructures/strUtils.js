@@ -13,3 +13,6 @@ const str3 = "Hello, world!";
 const substring3 = str.slice(startIndex, endIndex);
 
 console.log(substring); // Output: "lo"
+
+const str4 = "Hello, world!";
+console.log(str4.split(" "));

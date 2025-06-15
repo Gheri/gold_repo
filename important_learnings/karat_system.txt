@@ -1,0 +1,73 @@
+Round 1
+1.) We are working on a clone of Facebook. We want to add a numeric count to every post showing how many friends the post's author has at the time of viewing the post, like
+USER
+'user_id' (primary key)
+name'
+'created_date'
+ 
+USER RELATIONSHIP
+'friendship_id' (primary key, unique to each relationship) )
+'user_id' (indexed)
+'user2_id' (indexed)
+'Start_date'
+ 
+Focusing on the database, how would you implement the friend-count feature? Note we will soon be more popular than Facebook, so the solution needs to scale.
+ 
+2.) We are working on a clone of Google Docs.
+The software has the following features and limitations: Multiple users may work on a single document at the same time.
+* A document must be handled by a single server, no matter how many users are * We have a fixed number of servers which will be sufficient to handle our exp properly.
+Our load balancer uses a round-robin system to permanently assign documents to each server will have an equal number of documents.
+Do you have any concerns about this load balanging system?
+In those cases scalability, how to fix this issue
+ 
+3.) Which consistency model is more appropriate for each of these applications: strong or eventual consistency? Why?
+An API call that needs to respond within 20 milliseconds, used to retrieve meta video stream. The metadata includes things like the author name, rating, and view
+A web analytics platform recording every single click on a popular web page.
+A banking system that makes deposits and payments to checking accounts.
+ 
+4.) Another scenario was something like that there was a bug on an application, 
+and you ended up having a lot of failed requests. 
+You have a database that stores all IDs that are there, 
+and you also have large log files from about 500 different production servers that log the IDs of the successful requests. 
+How would you come up with a solution to find the IDs that were missing/
+
+There are multiple options here one is dump into db from parsing the log files and do left join or set MINUS operation
+Of we can use kafka or stream for more distributed approach but it have its own issues for example we can use window joins to wiat
+for some time but it can wrong mark the job as failed etc.... we can it later by sending SUCCESS_FIX or null values etc...
+
+5. What problems you faced with dockers and mircorservices (memory, cold start, use kubernetes for scailing)
+
+6. What problems you have faced for query optimizations and what your approach for that (surrogate keys, strings vs uuid, indexes,
+multicomumn vs single col index, )
+
+7. optimistic and pessismistic locking.
+
+8. How you have mentored team and what was your impact
+
+9. Any challenging problem you have solved and what was the impact of it.
+
+10. Git and approach of collaborative working.
+
+11. https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/description/
+
+12. https://github.com/snehasishroy/leetcode-companywise-interview-questions/blob/master/karat.csv
+
+13. Technical Question 1
+Prompt: Given an array of arrays, where each array contains two numbers - the first number being a parent and the second number being a child of a tree - return an array of arrays where the 0ith element is an array of all nodes with no parents (roots), and the 1st element is an array of all nodes with 3 parents.
+signature getRootAndNodesWithThreeParents(arrayOfRelationships)
+
+14. Technical Question 2
+Prompt: Given an array of arrays, where each array contains two numbers - the first number being a parent and the second number being a child of a tree -, and two nodes - node1 and node2 - return an array of all common anscestors.
+
+15. https://leetcode.com/discuss/post/5705266/atlassian-senior-software-engineer-benga-q3tf/
+Any concerns with Consistent Hashing for multiple servers serving music uploading/streaming service --> 
+(hot keys, load aware routing, region ware rotuing, Queries, no Built in Fault toleratnce ??)
+primarly CDN or Object storage System should be used which does not use consistent hahing like they can use for interanl mapping
+
+16. Ways to improve the database queries (Use Indexes, Composite Indexs, use only needed comulmns, Isolation levels, Cautious if using ORMs, batch Updates)
+partitioning and Sharding, Normalize and denormalize based on usage patterns, Use caching/ matreialized views , Filter early, Avoid nulls, 
+use Inner join instead of Left join etc....
+
+17. 
+
+

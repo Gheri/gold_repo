@@ -16,6 +16,35 @@ lenght = 3
 "Dinesh" --> [0,0,4]
 */
 
+/**
+ * let ballots = [["Shivani", "Gheri", "Dinesh"],
+["Dinesh", "Shivani", "Gheri"],
+["Gheri", "Dinesh", "Shivani"]]
+
+let votesMap = new Map();
+let overVoteOrder = 0;
+let maxVotes = ballots[0].length;
+for (const blt of ballots) {
+   for(let i = 0 ; i < blt.length ; i++) {
+     let currCandidate = blt[i]; // S
+     let curr = votesMap.get(currCandidate) || {points: 0 , order: 0}; // 0, 2
+     let newPoints = curr.points + maxVotes - i; // 3,   2+2
+     votesMap.set(currCandidate, {points: newPoints, order: ++overVoteOrder}); // S->3, G -> 4, d -> 1
+   }
+}
+
+console.log(votesMap);
+
+const sortedVotes = [...votesMap].sort((a,b) => {
+    if(b[1].points == a[1].points) {
+        return a[1].order - b[1].order
+    }
+    return b[1] - a[1]
+});
+
+console.log(sortedVotes.map((a) => a[0]));
+ */
+
 import Heap from "heap";
 
 class Vote {
