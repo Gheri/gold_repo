@@ -19,7 +19,7 @@ export class DoublyLinkedList {
         this.size = 0;
     }
 
-    insertAfter(nodeToInsert, node) {
+    insertAfter( node, nodeToInsert) {
         if (!nodeToInsert || !node) {
             return;
         }
