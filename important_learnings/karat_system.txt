@@ -69,6 +69,6 @@ primarly CDN or Object storage System should be used which does not use consiste
 partitioning and Sharding, Normalize and denormalize based on usage patterns, Use caching/ matreialized views , Filter early, Avoid nulls, 
 use Inner join instead of Left join etc....
 
-17. 
+17. https://walkccc.me/LeetCode/problems/432/#__tabbed_1_2
 
 
