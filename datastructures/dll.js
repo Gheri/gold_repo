@@ -133,6 +133,18 @@ export class DoublyLinkedList {
         }
     }
 
+     printData() {
+        console.log("Printing DLL having Size: "+ this.size);
+        let current = this.head;
+        let index = 0;
+        while (current) {
+            console.log("Printing Node At -------------" + index);
+            console.log(current.toString());
+            current = current.next;
+            index++;
+        }
+    }
+
     getSize() {
         return this.size;
     }

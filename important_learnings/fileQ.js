@@ -1,4 +1,9 @@
 /**
+ * Assumption
+ * 1. Standalone collection
+ * 2. Different file with same file name in different collection
+ * 3. Collection would have only files and not nested collection
+ * 4. 
  * Given a list of [FileName, FileSize, [Collection]] - Collection is optional, i.e., a collection can have 1 or more files. Same file can be a part of more than 1 collection.
 How would you design a system
 
