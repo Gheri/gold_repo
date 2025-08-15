@@ -1,0 +1,193 @@
+1. try to use millseconds for more granulairty but found in stript implementation they are using seconds
+2. Also one thing observed in Stripe implementation that thye can elapsedTime could be negative so they have min used
+3. using array instead of amp is efficient if you know order
+4. Sliding Window Can be timeconsuming. Fixed Window can allow bursty traffic at edges
+5.  Shard at the edge = each node keeps its own local counters.
+6. Sometimes backed by Redis = for cross-node/global limits.
+7. Tradeoff: performance vs correctness.
+Milliseconds precision + floating point tokens
+= ✔️ smooth refill
+= ✔️ no “stuck” bucket
+= ✔️ consistent behavior under bursty traffic.
+AtomicInteger or AtomicLong only protect single read-write operations.
+
+
+But here, you have multiple related reads and writes: you must check elapsed time, update, and update multiple fields together.
+So a plain AtomicLong isn’t enough → you need a lock or synchronized.
+Locks work fine for moderate concurrency.
+
+For very high concurrency:
+    Use lock striping (shard buckets by user key).
+    Or use actor model (one actor per user → Akka style).
+    Or push to Redis with atomic INCR + Lua script.
+
+Lock only the specific user’s bucket.
+
+    ⏱️ Greatly reduces contention.
+    🧩 Scales linearly with the number of distinct keys.
+    ✔️ Each user’s limit is isolated.
+
+The standard trick is called lock striping.
+You don’t literally create one Lock per key forever (could explode in memory).
+Instead:
+   Use a small pool of locks: e.g. 1024 locks.
+   For each key (IP, userID, etc):
+   Hash the key → hash % numLocks → pick a lock from the pool.
+   All requests for that key always hit the same lock.
+
+    Massive throughput.
+
+    Controlled memory footprint.
+
+    Low contention.
+This is how production systems scale token buckets for millions of users.
+
+If your pool is big enough (e.g. 1024 or 4096 locks), the chance of heavy contention is very low.
+
+Lock striping is an approximation to full per-key locking.
+It works well if:
+
+    You have many keys.
+
+    Most keys are lightly used.
+
+    You only need short atomic updates.
+
+https://www.youtube.com/watch?v=LAdUhenKDJ8
+
+https://www.youtube.com/watch?v=CW4gVlU0xtU
+
+https://www.youtube.com/watch?v=Oxy-6MAiYPw
+
+Stripe GitHub Code
+Types of rate limiter: there is site which explains very good all types of rate limiter
+
+Cloud fare rate limiter
+
+https://arpitbhayani.me/blogs/sliding-window-ratelimiter/
+
+https://resilience4j.readme.io/docs/ratelimiter
+
+https://blog.algomaster.io/p/rate-limiting-algorithms-explained-with-code
+
+https://systemsdesign.cloud/SystemDesign/RateLimiter
+
+https://blog.algomaster.io/p/rate-limiting-algorithms-explained-with-code
+
+
+Excellent! Asking clarifying questions for a Rate Limiter is exactly what makes you stand out in a Machine Coding or LLD interview.
+
+Below is a perfect short checklist of clarifying questions — these show you understand practical, real-world concerns 👇
+📌 ✅ Rate Limiter — Requirements Clarifications
+1️⃣ Who or what are we limiting?
+
+    Per user? Per user ID, IP, or API key?
+
+    Or per client app (e.g., per mobile app instance)?
+
+    Or globally for the whole service?
+
+👉 Example:
+
+    “Is this per user ID or per API key? Should different users have different limits?”
+
+2️⃣ What is the limit unit?
+
+    Requests per what?
+
+        Requests per second?
+
+        Per minute?
+
+        Per rolling time window?
+
+👉 Example:
+
+    “Is it a fixed window or sliding window? E.g., 100 requests per minute or a continuous rolling window?”
+
+3️⃣ What should we do when limit is hit?
+
+    Block or throttle?
+
+        Hard reject with HTTP 429?
+
+        Or queue/delay?
+
+    Should we return an error code or silently drop?
+
+👉 Example:
+
+    “When a user exceeds the limit, should we reject with 429 Too Many Requests?”
+
+4️⃣ Should it be distributed?
+
+    Single server or multiple servers?
+
+    If distributed, do we share state via Redis, Memcached, DB?
+
+👉 Example:
+
+    “Will this run on multiple app servers? Should the counters be globally consistent?”
+
+5️⃣ How accurate does it need to be?
+
+    Can some slight leniency be acceptable?
+
+        E.g., approximate with token bucket.
+
+        Or use fixed window which can burst at edges.
+
+👉 Example:
+
+    “Do we want precise limits or is approximate OK? For example, is some small burst above the limit acceptable?”
+
+6️⃣ What about different limits for different users?
+
+    Same limit for all users?
+
+    Or tiered: e.g., free user = 10/min, premium = 100/min?
+
+👉 Example:
+
+    “Do we need multiple tiers of limits for different user types?”
+
+7️⃣ Should we have global kill switch or manual override?
+
+    Can admin lift limits temporarily?
+
+8️⃣ Do we care about persistence?
+
+    Is it OK to lose count on restart?
+
+    Or store in DB / Redis?
+
+9️⃣ Is there a need for monitoring & logging?
+
+    Should we log rate limit events for audit?
+
+    Do we expose metrics to Prometheus?
+
+📌 ✅ Bonus clarifier
+
+✔️ “Do we need concurrency safety or high throughput?”
+✔️ “Is latency critical?”
+✅ Putting it all together
+
+Example clarifying statement:
+
+    “So to confirm — we need a fixed window rate limiter that limits each unique user ID to 100 requests per minute, returning HTTP 429 if they exceed the limit, and it should work across multiple app servers using Redis for global counters. Is that right?”
+
+✅✅✅ When you ask these clarifications, you show:
+
+    You think about real traffic.
+
+    You know the difference between single-server vs distributed.
+
+    You consider scale, performance, and UX.
+
+If you want, I can also show:
+✔️ Redis Lua version for distributed atomicity
+✔️ Sliding window counter version
+✔️ Token bucket version
+
+Just say: “Yes, show me!” 🚀
