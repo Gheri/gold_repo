@@ -1,0 +1,30 @@
+esign a Data Connector System
+
+Problem
+
+Build a scalable system to sync data between sources (databases, APIs, files) and destinations (warehouses, streaming platforms), supporting both real-time and batch processing.
+
+Core Requirements
+
+Sources & Sinks
+Sources: MySQL, PostgreSQL, Kafka, S3, REST APIsSinks: Snowflake, BigQuery, Kafka, S3Modes: Full scan, Incremental (timestamp/ID), CDC (binlog/WAL), Multi-table
+
+Key Design Areas
+
+State Management
+Track progress per source (offsets/cursors)
+Handle failures and recovery
+Proper offset management for data consistency
+
+Critical Challenges
+
+Exactly-once delivery
+100+ sources coordination
+Schema changes
+Scale (100TB/day)
+
+Design Challenges
+
+Parallelization
+Buffering
+Deployment
