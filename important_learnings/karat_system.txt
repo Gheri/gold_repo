@@ -71,4 +71,9 @@ use Inner join instead of Left join etc....
 
 17. https://walkccc.me/LeetCode/problems/432/#__tabbed_1_2
 
+18. When to choose event driven and when to choose synchronous
+Use synchronous when you're waiting.
+Use event-driven when you're notifying.
+
+19. 
 
