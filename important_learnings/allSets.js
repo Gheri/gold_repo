@@ -45,3 +45,15 @@ console.log(allSubsets);
  */
 
 console.log(allSets);
+
+
+/**
+ * function traverse(arr, start) {
+    for(let j = start; j < input.length; j++) {
+        arr.push(input[j]);
+        allSets.push([...arr]);
+        traverse(arr, j + 1);
+        arr.pop();
+    }
+}
+ */
