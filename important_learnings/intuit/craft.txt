@@ -1,0 +1,21 @@
+📗 As a User, when I make a request to /v1/players or v1/players/{id}, I would like to see the players' ages in the response.
+
+📗 Our service needs to store the following information for players:
+Managers
+Teams
+Batting
+Fielding
+Pitching
+Discuss how you would design your database to support these data dependencies.
+
+
+AI Story: As a User, I'd like to recommend a list of players for a tournament based on sample features such as demographic, matches they played, etc 
+
+Scope:
+Leverage LLM model provided to generate recommendation of list of players for a tournament given features from dataset
+Select a few features from the Player.csv and send the data to genAI model
+Leverage given model to implement the functionality under CHAT mode by making use of SYSTEM & USER prompts
+Create a new API to wrap this functionality
+Create the output either in text/valid JSON as part of this API
+Add 1 unit test : variate the prompt to test few scenarios
+Add guardrails to avoid hallucinations

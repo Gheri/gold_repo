@@ -1,0 +1,13 @@
+Leverage GenAI for content generation
+
+Consider a use case of writing an article - example: an article on India vs WI T20 etc
+
+As a user, I provide a 1 line statement about generate an article on XYZ topic.
+
+The ask here is to generate a short article with the following
+Add topics and table of contents
+elaborate each topic with required accurate content 
+ •  3. Add a summary / key takeaways
+
+
+ "Need arcticle on recent affairs"
