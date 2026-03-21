@@ -197,3 +197,9 @@ export function isSuperset(set, subset) {
   }
   return true;
 }
+
+export function printMap(m) {
+  for(const entry of m) {
+    console.log(`${entry[0]} --> ${JSON.stringify(entry[1])}`);
+  }
+}

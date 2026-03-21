@@ -1,4 +1,5 @@
 // find all positive numbers formed by cubes of two positive numbers which are less than 500
+// one hint we can use precomputed cubes to take care of windows instead of checking all values
 
 let target = 500;
 let count = 0;

@@ -1,45 +1,43 @@
+function getRootAndNodesWithThreeParents(relationships) {
+    let childCount = new Map();
+    let allNodes = new Set();
 
-function getRootAndNodesWithThreeParents(relationShips) {
-    let childMap = new Map();
-    let results1 = [];
-    let results2 = [];
-    for(const relationShip of relationShips) {
-     let parent = relationShip[0];
-     let child = relationShip[1];
-     let currentparentCount  = childMap.get(child) || 0;
-     childMap.set(child, currentparentCount + 1);
+    // Step 1: count parents + track all nodes
+    for (const [parent, child] of relationships) {
+        childCount.set(child, (childCount.get(child) || 0) + 1);
+
+        allNodes.add(parent);
+        allNodes.add(child);
     }
- 
-    for(const relationShip of relationShips) {
-     let parent = relationShip[0];
-     if(!childMap.has(parent)) {
-          results2.push(parent);
-     }
+
+    let nodesWithThreeParents = [];
+    let roots = [];
+
+    // Step 2: classify nodes
+    for (const node of allNodes) {
+        let count = childCount.get(node) || 0;
+
+        if (count === 3) {
+            nodesWithThreeParents.push(node);
+        }
+
+        if (count === 0) {
+            roots.push(node);
+        }
     }
- 
-    for(const [node, count] of childMap) {
-     if(count == 3) {
-          results1.push(node);
-     }
-    }
- 
-    return [results1, results2]
- }
- 
- 
- 
- 
- 
- 
- getRootAndNodesWithThreeParents([
-     [1, 3],
-     [2, 3],
-     [3, 6],
-     [5, 6],
-     [6, 7],
-     [4, 5],
-     [2, 5],
-     [7, 8],
-     [9, 8],
-     [10, 8]
-   ])
+
+    return [nodesWithThreeParents, roots];
+}
+
+getRootAndNodesWithThreeParents([
+    [1, 3],
+    [2, 3],
+    [3, 6],
+    [5, 6],
+    [6, 7],
+    [4, 5],
+    [2, 5],
+    [7, 8],
+    [9, 8],
+    [10, 8]
+]);

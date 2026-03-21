@@ -92,3 +92,78 @@ for(const [name, times] of playerNameVsViolatedtimes) {
       }
    }
 }
+
+/**
+ * function toMinutes(time) {
+    let str = time.toString().padStart(4, '0');
+    let hh = parseInt(str.slice(0, 2));
+    let mm = parseInt(str.slice(2));
+    return hh * 60 + mm;
+}
+
+function toHHMM(minutes) {
+    let m = minutes % 1440;
+    let hh = Math.floor(m / 60);
+    let mm = m % 60;
+    return (hh * 100 + mm).toString();
+}
+
+let map = new Map();
+
+// group data
+for (const [name, time] of player_voilated_times) {
+    let minutes = toMinutes(time);
+    let arr = map.get(name) || [];
+    arr.push(minutes);
+    map.set(name, arr);
+}
+
+let result = new Map();
+
+for (const [name, times] of map) {
+
+    // 🔥 Step 1: build frequency array
+    let freq = new Array(1440).fill(0);
+
+    for (let t of times) {
+        freq[t]++;
+    }
+
+    // 🔥 Step 2: sliding window of 60 mins (circular)
+    let count = 0;
+
+    // initial window [0..60]
+    for (let i = 0; i <= 60; i++) {
+        count += freq[i];
+    }
+
+    // check all 1440 windows
+    for (let start = 0; start < 1440; start++) {
+
+        if (count >= 3) {
+            // collect actual times
+            let windowTimes = [];
+
+            for (let k = 0; k <= 60; k++) {
+                let idx = (start + k) % 1440;
+
+                for (let c = 0; c < freq[idx]; c++) {
+                    windowTimes.push(idx);
+                }
+            }
+
+            result.set(name, windowTimes.map(toHHMM));
+            break;
+        }
+
+        // slide window
+        let removeIdx = start;
+        let addIdx = (start + 61) % 1440;
+
+        count -= freq[removeIdx];
+        count += freq[addIdx];
+    }
+}
+
+console.log(result);
+ */

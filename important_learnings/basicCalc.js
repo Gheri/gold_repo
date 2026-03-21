@@ -1,75 +1,59 @@
-import { isNumberInt } from "./datastructures/utilies.js";
+let opStk = [];
+let numStk = [];
 
-let expression = "(1+(4+5+2)-3)+(6+8)";
-
-let numStack = [];
-let OpStack = [];
-
-function isOperator(str) {
-    if(str == "*" || str == "/" || str == "+" || str == "-") {
-        return true;
-    }
-    return false;
+function isNumber(ch) {
+    return !isNaN(ch);
 }
 
-// return true if op1 is high priority than op2
-function isHighPrecendence(op1, op2) {
-    if((op1 == "*" || op1 == "/") && (op2 == "*" || op2 == "/" || op2 == "+" || op2 == "-")) {
-        return true;
-    }
-    return false;
+function precedence(op) {
+    if (op === "+" || op === "-") return 1;
+    if (op === "*" || op === "/") return 2;
+    return 0;
 }
 
-function getTop(arr) {
-    if(arr.length == 0) {
-        return null;
-    }
-    return arr[arr.length - 1];
+function ApplyOp(num1, num2, op) {
+    if (op == "+") return num1 + num2;
+    if (op == "-") return num1 - num2;
+    if (op == "*") return num1 * num2;
+    if (op == "/") return Math.floor(num1 / num2);
 }
 
-function ApplyOperation(num2, num1, op) {
-    if(op == "+") {
-        return num1 + num2;
-    } else if(op == "-") {
-        return num1 - num2 ;
-    } else if(op == "*") {
-        return num1 * num2 ;
-    } else if (op == "/") {
-        return num1 / num2;
-    }
-    return null;
-}
+let input = "(1+(4+5+2)-3)+(6+8)";
 
-// let expression = "10 + 2 * 6";
-// let expression = "10 * 2 + 6";
-// let expression = "(1+(4+5+2)-3)+(6+8)";
-for(let i = 0; i < expression.length; i++) {
-    if(expression[i] == " ") {
-       continue;
-    }
-    if(expression[i] >= '0' && expression[i] <= '9') {
-        console.log("Number");
-    }
-    if(isNumberInt(expression[i])) {
-       numStack.push(parseInt(expression[i]));
-    } else if(expression[i] == "(") {
-        OpStack.push(expression[i]);
-    } else if(isOperator(expression[i])) {
-      let top = getTop(OpStack)
-      if(top && isHighPrecendence(top, expression[i])) {
-        numStack.push(ApplyOperation(numStack.pop(), numStack.pop(), OpStack.pop()));
-      }
-      OpStack.push(expression[i]);
-    } else if(expression[i] == ")") {
-        while(getTop(OpStack) != "(") {
-            numStack.push(ApplyOperation(numStack.pop(), numStack.pop(), OpStack.pop()));
+for (const ch of input) {
+    if (ch === " ") continue;
+
+    if (ch === "(") {
+        opStk.push(ch);
+    } else if (isNumber(ch)) {
+        numStk.push(Number(ch));
+    } else if (ch === ")") {
+        while (opStk.length && opStk[opStk.length - 1] !== "(") {
+            let op = opStk.pop();
+            let b = numStk.pop();
+            let a = numStk.pop();
+            numStk.push(ApplyOp(a, b, op));
         }
-        OpStack.pop();
+        opStk.pop(); // remove "("
+    } else {
+        while (
+            opStk.length &&
+            precedence(opStk[opStk.length - 1]) >= precedence(ch)
+        ) {
+            let op = opStk.pop();
+            let b = numStk.pop();
+            let a = numStk.pop();
+            numStk.push(ApplyOp(a, b, op));
+        }
+        opStk.push(ch);
     }
 }
 
-while(OpStack.length > 0) {
-    numStack.push(ApplyOperation(numStack.pop(), numStack.pop(), OpStack.pop()));
+while (opStk.length) {
+    let op = opStk.pop();
+    let b = numStk.pop();
+    let a = numStk.pop();
+    numStk.push(ApplyOp(a, b, op));
 }
 
-console.log(numStack[0]);
+console.log(numStk[0]); // ✅ 23
